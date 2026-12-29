@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StreaX — 100-Day Consistency Tracker
 
-## Getting Started
+A gamified habit tracker for a 100-day challenge: log each day's activity, watch the streak build, and see focus time, calories and steps in one dashboard. Everything runs in the browser — no account server, no backend.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **100-day calendar grid** — 28 days per view (4 rows × 7), paged across the full challenge, with completed-day toggling.
+- **Per-day activity logging** — focus/work sessions and workouts (including walking steps and calories) via a day-detail modal.
+- **Live stats** — current streak, completion percentage, total focus time, calories burned and steps, computed from the logged days.
+- **Local profiles** — a name-based sign-in keeps separate trackers per person on the same device, persisted in `localStorage`.
+- **Landing page** introducing the challenge, separate from the tracker app at `/app`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    L[Landing page /] --> APP[Tracker /app]
+    APP --> S[React state<br/>days, target, stats]
+    S <--> LS[(localStorage<br/>per-user days + target)]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Lucide icons
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Getting started
 
-## Learn More
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/page.tsx       landing page
+app/app/page.tsx   the tracker (calendar, logging, stats)
+app/layout.tsx     root layout + metadata
+app/globals.css    Tailwind + theme
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Status & limitations
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Data is **browser-local only**: clearing site data erases the streak, and there is no sync across devices. The name sign-in is a convenience profile switch, not authentication.
+- The challenge length is configurable per profile (default 100 days); stats are derived client-side from the stored day entries.
