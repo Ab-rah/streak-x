@@ -1,0 +1,4 @@
+flowchart TD
+    L[Landing page /] --> APP[Tracker /app]
+    APP --> S[React state<br/>days, target, stats]
+    S <--> LS[(localStorage<br/>per-user days + target)]

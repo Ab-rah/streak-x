@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Enter a profile name"]) --> B["Read browser storage"]
+    B --> C{"Saved progress?"}
+    C -->|Yes| D["Restore days and target"]
+    C -->|No| E["Start a new challenge"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
