@@ -4,6 +4,8 @@ A gamified habit tracker for a 100-day challenge: log each day's activity, watch
 
 ![StreaX landing page](docs/screenshot.png)
 
+[Project guide and source map](./project.md)
+
 ## Features
 
 - **100-day calendar grid** — 28 days per view (4 rows × 7), paged across the full challenge, with completed-day toggling.
@@ -20,6 +22,20 @@ flowchart LR
     APP --> S[React state<br/>days, target, stats]
     S <--> LS[(localStorage<br/>per-user days + target)]
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Enter a profile name"]) --> B["Read browser storage"]
+    B --> C{"Saved progress?"}
+    C -->|Yes| D["Restore days and target"]
+    C -->|No| E["Start a new challenge"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Log one day, refresh and switch profiles. Return to the first name and verify the day and totals. A profile name selects local data and provides no account isolation on a shared device.
 
 ## Tech stack
 
