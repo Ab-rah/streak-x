@@ -2,6 +2,8 @@
 
 A gamified habit tracker for a 100-day challenge: log each day's activity, watch the streak build, and see focus time, calories and steps in one dashboard. Everything runs in the browser — no account server, no backend.
 
+![StreaX landing page](docs/screenshot.png)
+
 ## Features
 
 - **100-day calendar grid** — 28 days per view (4 rows × 7), paged across the full challenge, with completed-day toggling.
